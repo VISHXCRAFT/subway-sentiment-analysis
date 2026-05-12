@@ -1,8 +1,9 @@
-# 🚇 Kundenzufriedenheitsanalyse Subway Deutschland
+# ⭐ Fault in Our Stars
+> *A diagnostic analysis of Google Reviews across Subway Germany*
 
-> What do German customers actually think about Subway — and what should operations do about it?
+Stars are easy to give. Harder to earn. This project investigates what actually drives ratings across Subway locations in Germany — and where the real faults lie.
 
-A end-to-end data analytics project combining web scraping, NLP, and interactive dashboarding to analyze Google Reviews across Subway locations throughout Germany. Built with real insider operational context from working at Subway Vaihingen.
+An end-to-end data analytics project combining web scraping, NLP, and interactive dashboarding to analyze Google Reviews across Subway locations throughout Germany. Built with real insider operational context from working at Subway Vaihingen.
 
 ---
 
@@ -12,13 +13,17 @@ A end-to-end data analytics project combining web scraping, NLP, and interactive
 - Cleans and structures multilingual review data (German + English)
 - Runs sentiment analysis to score each location and city
 - Uses topic modeling to surface the most common complaints and praise themes
-- Delivers an interactive Power BI dashboard showing city rankings, complaint clusters, and actionable recommendations
+- Delivers an interactive Power BI dashboard showing city rankings, complaint clusters, and actionable operational recommendations
 
 ---
 
 ## 💡 Why This Exists
 
-Customer reviews are an untapped operational goldmine for most QSR (quick service restaurant) chains. This project treats Subway Deutschland not as a case study but as a real business problem — identifying exactly where experience breaks down, which cities are underperforming, and what staff and management can actually do about it.
+Customer reviews are noisy. People complain when they are emotional, praise when they are grateful, and rarely tell you anything precise. This project cuts through that noise — treating Subway Deutschland not as a case study but as a real operational problem.
+
+The goal is not to defend customers or the brand. It is to find out what is actually happening: which cities are underperforming, which complaints are structural vs. one-off, and what staff and management can realistically do about it.
+
+The insider context from Subway Vaihingen makes this more than a scraping exercise — it grounds the analysis in how a Subway location actually runs.
 
 ---
 
@@ -36,18 +41,23 @@ Customer reviews are an untapped operational goldmine for most QSR (quick servic
 
 ## 📁 Project Structure
 
-subway-sentiment-analysis/
+```
+fault-in-our-stars/
 │
 ├── data/
-│   ├── raw/          # Scraped reviews — never modified
-│   └── processed/    # Cleaned and structured data
+│   ├── raw/                  # Scraped reviews — never modified
+│   └── processed/            # Cleaned and structured data
 │
-├── notebooks/        # Jupyter notebooks — exploration and analysis
-├── src/              # Reusable Python modules
-├── outputs/          # Charts and CSV exports for Power BI
+├── notebooks/                # Jupyter notebooks — exploration and analysis
+├── src/                      # Reusable Python modules
+│   ├── review_ingestion.py   # Scraping pipeline
+│   ├── text_normalization.py # Cleaning and preprocessing
+│   └── sentiment_topic_pipeline.py  # NLP analysis
+├── outputs/                  # Charts and CSV exports for Power BI
 │
-├── requirements.txt  # Python dependencies
+├── requirements.txt          # Python dependencies
 └── README.md
+```
 
 ---
 
@@ -81,5 +91,5 @@ subway-sentiment-analysis/
 
 ## 👤 Author
 
-**Vishxcraft** — Data Analyst  
+**Vishxcraft** — Data Analyst
 Part-time at Subway Vaihingen · Building in public
