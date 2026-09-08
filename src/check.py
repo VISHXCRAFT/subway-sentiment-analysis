@@ -21,4 +21,13 @@ for row in con.execute(
 ).fetchall():
     print(' ', row)
 
+print('\nStores WITHOUT Maps CID:')
+for row in con.execute("""
+    SELECT name, city, state, subway_url
+    FROM stores
+    WHERE maps_cid_url = ''
+    ORDER BY state, city
+""").fetchall():
+    print(f'  {row[2]} | {row[1]} | {row[0]} | {row[3]}')
+
 con.close()
