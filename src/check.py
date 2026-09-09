@@ -30,4 +30,28 @@ for row in con.execute("""
 """).fetchall():
     print(f'  {row[2]} | {row[1]} | {row[0]} | {row[3]}')
 
+print('\nReviews collected so far:')
+print('  Total reviews:', con.execute('SELECT COUNT(1) FROM reviews').fetchone()[0])
+print('  Stores scraped successfully:', con.execute(
+    "SELECT COUNT(DISTINCT store_id) FROM scrape_log WHERE status = 'success'"
+).fetchone()[0])
+
+print('\nScrape log summary:')
+for row in con.execute("""
+    SELECT status, COUNT(1) as n
+    FROM scrape_log
+    GROUP BY status
+    ORDER BY n DESC
+""").fetchall():
+    print(f'  {row[0]}: {row[1]}')
+
+print('\nLast 10 scrape attempts:')
+for row in con.execute("""
+    SELECT store_id, status, reviews_scraped, duration_seconds, attempted_at
+    FROM scrape_log
+    ORDER BY attempted_at DESC
+    LIMIT 10
+""").fetchall():
+    print(f'  {row[4]} | {row[1]} | {row[2]} reviews | {row[3]}s')
+    
 con.close()
